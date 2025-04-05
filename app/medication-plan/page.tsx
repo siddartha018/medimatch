@@ -344,7 +344,7 @@ export default function MedicationPlanPage() {
                           return (
                             <div key={med.medicineId} className="p-4 bg-gray-50 rounded-lg">
                               <div className="flex justify-between items-start mb-2">
-                                <h4 className="font-medium text-gray-900">{medicine?.brandName}</h4>
+                                <h4 className="font-medium text-black">{medicine?.brandName}</h4>
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveMedicine(med.medicineId)}
@@ -355,11 +355,11 @@ export default function MedicationPlanPage() {
                               </div>
                               <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                  <label className="block text-xs text-gray-500">Frequency</label>
+                                  <label className="block text-xs text-black">Frequency</label>
                                   <select
                                     value={med.frequency}
                                     onChange={(e) => handleUpdateMedicine(med.medicineId, 'frequency', e.target.value)}
-                                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
+                                    className="mt-1 block w-full rounded-md text-black border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
                                   >
                                     <option value="Once daily">Once daily</option>
                                     <option value="Twice daily">Twice daily</option>
@@ -370,40 +370,40 @@ export default function MedicationPlanPage() {
                                   </select>
                                 </div>
                                 <div>
-                                  <label className="block text-xs text-gray-500">Dosage</label>
+                                  <label className="block text-xs text-black">Dosage</label>
                                   <input
                                     type="text"
                                     value={med.dosage}
                                     onChange={(e) => handleUpdateMedicine(med.medicineId, 'dosage', e.target.value)}
-                                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
+                                    className="mt-1 block w-full rounded-md text-black border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
                                   />
                                 </div>
                                 <div className="col-span-2">
-                                  <label className="block text-xs text-gray-500">Instructions</label>
+                                  <label className="block text-xs text-black">Instructions</label>
                                   <input
                                     type="text"
                                     value={med.instructions}
                                     onChange={(e) => handleUpdateMedicine(med.medicineId, 'instructions', e.target.value)}
-                                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
+                                    className="mt-1 block w-full rounded-md text-black border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
                                     placeholder="e.g., Take with food"
                                   />
                                 </div>
                                 <div>
-                                  <label className="block text-xs text-gray-500">Start Date</label>
+                                  <label className="block text-xs text-black">Start Date</label>
                                   <input
                                     type="date"
                                     value={med.startDate}
                                     onChange={(e) => handleUpdateMedicine(med.medicineId, 'startDate', e.target.value)}
-                                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
+                                    className="mt-1 block w-full rounded-md text-black border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
                                   />
                                 </div>
                                 <div>
-                                  <label className="block text-xs text-gray-500">End Date</label>
+                                  <label className="block text-xs text-black">End Date</label>
                                   <input
                                     type="date"
                                     value={med.endDate}
                                     onChange={(e) => handleUpdateMedicine(med.medicineId, 'endDate', e.target.value)}
-                                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
+                                    className="mt-1 block w-full rounded-md text-black border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
                                   />
                                 </div>
                               </div>

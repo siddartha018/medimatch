@@ -92,7 +92,20 @@ export default function AdminDashboard() {
             throw new Error(result.error);
           }
           if (result.medicines) {
-            setMedicines(result.medicines.map(med => ({
+            setMedicines(result.medicines.map((med: {
+              id: string;
+              brandName: string;
+              genericName: string | null;
+              manufacturer: string;
+              doctor: {
+                user: {
+                  profile: {
+                    fullName: string;
+                  } | null;
+                };
+              };
+              isVerified: boolean;
+            }) => ({
               ...med,
               doctor: {
                 ...med.doctor,

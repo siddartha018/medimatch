@@ -63,6 +63,30 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
               >
                 Medicines
               </Link>
+              {user && (
+                <>
+                  <Link
+                    href="/saved"
+                    className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
+                      pathname === '/saved'
+                        ? 'border-indigo-500 text-gray-900'
+                        : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+                    }`}
+                  >
+                    Saved Medicines
+                  </Link>
+                  <Link
+                    href="/medication-plan"
+                    className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
+                      pathname === '/medication-plan'
+                        ? 'border-indigo-500 text-gray-900'
+                        : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+                    }`}
+                  >
+                    Medication Plans
+                  </Link>
+                </>
+              )}
               {user?.role === 'DOCTOR' && (
                 <Link
                   href="/dashboard/doctor/add-medicine"
@@ -113,4 +137,4 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
       </div>
     </nav>
   );
-} 
+}
