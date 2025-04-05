@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password      String?
+  role          UserRole  @default(USER)
+  isVerified    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  profile       Profile?
+  doctorProfile Doctor?
+  savedMedicines SavedMedicine[]
+  medicationPlans MedicationPlan[]
+}
+
+model Profile {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  fullName  String
+  phone     String?
+  address   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Doctor {
+  id                String    @id @default(uuid())
+  userId           String    @unique
+  imrNumber        String    @unique
+  registrationYear Int
+  clinicAddress    String
+  contactNumber    String
+  isVerified       Boolean   @default(false)
+  documents        Document[]
+  medicines        Medicine[]
+  user             User      @relation(fields: [userId], references: [id])
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+model Document {
+  id        String     @id @default(uuid())
+  doctorId  String
+  type      DocumentType
+  url       String
+  verified  Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  doctor    Doctor     @relation(fields: [doctorId], references: [id])
+}
+
+model Medicine {
+  id                String    @id @default(uuid())
+  doctorId         String
+  brandName        String
+  genericName      String?
+  manufacturer     String
+  activeIngredients String[]
+  dosage           String
+  minPrice         Float
+  maxPrice         Float
+  imageUrl         String
+  isGeneric        Boolean   @default(false)
+  bioequivalence   Boolean?
+  isVerified       Boolean   @default(false)
+  form             String?    // Tablet, Capsule, Syrup, Injection
+  packSize         String?
+  usage            String?
+  indications      String[]
+  contraindications String[]
+  warnings         String[]
+  storageInstructions String?
+  expiryDate       DateTime?
+  mrp              Float?
+  imprintCode      String?
+  imageQualityScore Float?
+  composition      Json?     // Store composition as JSON array
+  doctor           Doctor    @relation(fields: [doctorId], references: [id])
+  alternatives     Medicine[] @relation("MedicineAlternatives")
+  originalMedicine Medicine?  @relation("MedicineAlternatives", fields: [originalMedicineId], references: [id])
+  originalMedicineId String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  savedBy          SavedMedicine[]
+  medicationPlans  MedicationPlanItem[]
+}
+
+model SavedMedicine {
+  id        String   @id @default(cuid())
+  userId    String
+  medicineId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  medicine  Medicine @relation(fields: [medicineId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, medicineId])
+}
+
+model MedicationPlan {
+  id          String    @id @default(uuid())
+  userId      String
+  name        String
+  description String?
+  startDate   DateTime
+  endDate     DateTime
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  medications MedicationPlanItem[]
+
+  @@index([userId])
+}
+
+model MedicationPlanItem {
+  id              String         @id @default(uuid())
+  planId          String
+  medicineId      String
+  frequency       String         // e.g., "2 times daily", "every 6 hours"
+  dosage          String         // e.g., "1 tablet", "5ml"
+  instructions    String?        // Additional instructions
+  startDate       DateTime
+  endDate         DateTime
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  plan            MedicationPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  medicine        Medicine       @relation(fields: [medicineId], references: [id], onDelete: Cascade)
+
+  @@index([planId])
+  @@index([medicineId])
+}
+
+enum UserRole {
+  USER
+  DOCTOR
+  ADMIN
+}
+
+enum DocumentType {
+  MEDICAL_LICENSE
+  GOVERNMENT_ID
+  IMR_CERTIFICATE
+} 
