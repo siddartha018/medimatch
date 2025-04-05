@@ -8,7 +8,10 @@ import Link from 'next/link';
 import { createClient } from '@/utils/supabase/client';
 import { useRouter } from 'next/navigation';
 
-interface Medicine {
+// Type for JSON values that can be stored in composition
+// type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
+interface FetchedMedicine {
   id: string;
   brandName: string;
   genericName: string | null;
@@ -32,15 +35,20 @@ interface Medicine {
   mrp: number | null;
   imprintCode: string | null;
   imageQualityScore: number | null;
-  composition: Record<string, unknown> | null;
+  composition?: unknown;
   doctor: {
     user: {
       profile: {
         fullName: string;
-      };
+      } | null;
     };
   };
+  createdAt: Date;
+}
+
+interface Medicine extends Omit<FetchedMedicine, 'createdAt' | 'expiryDate'> {
   createdAt: string;
+  expiryDate: string | null;
 }
 
 interface Notification {
@@ -78,13 +86,15 @@ export default function MedicinesPage() {
       try {
         const { success, medicines: fetchedMedicines, error } = await getMedicines();
         if (success && fetchedMedicines) {
-          // Convert Date objects to strings
-          const formattedMedicines = fetchedMedicines.map(m => ({
+          // Convert Date objects to strings and handle composition
+          const formattedMedicines = (fetchedMedicines as unknown as FetchedMedicine[]).map(m => ({
             ...m,
             createdAt: m.createdAt.toString(),
-            expiryDate: m.expiryDate ? new Date(m.expiryDate).toString() : null
-          }));
-          setMedicines(formattedMedicines as Medicine[]);
+            expiryDate: m.expiryDate ? m.expiryDate.toString() : null,
+            composition: m.composition || null
+          })) as Medicine[];
+          
+          setMedicines(formattedMedicines);
           // Get saved status for all medicines if user is logged in
           if (userId) {
             const statusMap = await getSavedStatusForMedicines(
