@@ -1,18 +1,15 @@
+import Link from 'next/link'
+
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 flex items-center justify-center px-4 py-12">
-      <div className="max-w-xl w-full space-y-8 text-center">
-        <h1 className="text-4xl font-bold text-gray-900">404 - Page Not Found</h1>
-        <p className="text-lg text-gray-600">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <a
-          href="/"
-          className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
-        >
-          Go back home
-        </a>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold text-gray-900 mb-4">404 - Page Not Found</h1>
+        <p className="text-xl text-gray-600 mb-8">The page you&apos;re looking for doesn&apos;t exist.</p>
+        <Link href="/" className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+          Return Home
+        </Link>
       </div>
     </div>
-  );
+  )
 } 
