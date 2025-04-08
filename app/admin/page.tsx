@@ -2,12 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { getUsers } from '@/app/actions/user';
-import { getMedicines } from '@/app/actions/medicine';
-import { deleteUser } from '@/app/actions/user';
-import { deleteMedicine } from '@/app/actions/medicine';
-import { checkAdminRole, updateUserRole } from '@/app/actions/user';
-import { createClient } from '@/utils/supabase/client';
+import { getUsers, deleteUser, checkAdminRole, updateUserRole } from '../actions/user';
+import { getMedicines, deleteMedicine } from '../actions/medicine';
+import { createClient } from '../../utils/supabase/client';
 
 interface User {
   id: string;

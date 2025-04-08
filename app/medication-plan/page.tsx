@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { createClient } from '@/utils/supabase/client';
-import { getSavedMedicines } from '@/app/actions/saved-medicine';
-import { createMedicationPlan, getMedicationPlans, deleteMedicationPlan } from '@/app/actions/medication-plan';
+import { createClient } from '../../utils/supabase/client';
+import { getSavedMedicines } from '../actions/saved-medicine';
+import { createMedicationPlan, getMedicationPlans, deleteMedicationPlan } from '../actions/medication-plan';
 import { format } from 'date-fns';
 
 interface Medicine {
