@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/utils/supabase/server';
-import { prisma } from '@/lib/prisma';
+import { createClient } from '../../../../utils/supabase/server';
+import { prisma } from '../../../../lib/prisma';
 import bcrypt from 'bcryptjs';
 
 export async function POST(request: Request) {

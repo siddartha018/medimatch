@@ -1,5 +1,5 @@
 import { prisma } from './prisma';
-import { createClient } from '@/utils/supabase/server';
+import { createClient } from '../utils/supabase/server';
 
 export async function getUserRole(userId: string) {
   const user = await prisma.user.findUnique({

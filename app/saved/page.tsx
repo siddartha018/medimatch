@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getSavedMedicines } from '@/app/actions/saved-medicine';
+import { getSavedMedicines } from '../actions/saved-medicine';
 import Image from 'next/image';
 import Link from 'next/link';
-import { createClient } from '@/utils/supabase/client';
+import { createClient } from '../../utils/supabase/client';
 import { useRouter } from 'next/navigation';
 
 interface Medicine {

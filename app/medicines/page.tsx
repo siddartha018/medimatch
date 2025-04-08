@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { getMedicines } from '@/app/actions/medicine';
-import { saveMedicine, unsaveMedicine, getSavedStatusForMedicines } from '@/app/actions/saved-medicine';
+import { getMedicines } from '../actions/medicine';
+import { saveMedicine, unsaveMedicine, getSavedStatusForMedicines } from '../actions/saved-medicine';
 import Image from 'next/image';
 import Link from 'next/link';
-import { createClient } from '@/utils/supabase/client';
+import { createClient } from '../../utils/supabase/client'; 
 import { useRouter } from 'next/navigation';
 
 // Type for JSON values that can be stored in composition

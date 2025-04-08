@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { createMedicine } from '@/app/actions/medicine';
+import { createMedicine } from '../../app/actions/medicine';
 import Image from 'next/image';
 
 export default function AddMedicineForm() {

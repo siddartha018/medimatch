@@ -1,11 +1,11 @@
 'use client';
 
-import { createClient } from '@/utils/supabase/client';
+import { createClient } from '../utils/supabase/client';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { User } from '@/types/user';
+import { User } from '../types/user';
 
 interface NavbarClientProps {
   initialUser: User | null;

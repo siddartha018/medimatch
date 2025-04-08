@@ -1,7 +1,7 @@
 'use server';
 
-import { prisma } from '@/lib/prisma';
-import { createClient } from '@/utils/supabase/server';
+import { prisma } from '../../lib/prisma';
+import { createClient } from '../../utils/supabase/server';
 import OpenAI from 'openai';
 
 const openai = new OpenAI({

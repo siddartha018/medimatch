@@ -1,7 +1,7 @@
 'use server';
 
-import { prisma } from '@/lib/prisma';
-import { createClient } from '@/utils/supabase/server';
+import { prisma } from '../../lib/prisma';
+import { createClient } from '../../utils/supabase/server';
 
 export async function getUserRole() {
   try {

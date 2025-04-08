@@ -1,4 +1,4 @@
-import { getMedicineById } from '@/app/actions/medicine';
+import { getMedicineById } from '../../actions/medicine';
 import Image from 'next/image';
 import Link from 'next/link';
 

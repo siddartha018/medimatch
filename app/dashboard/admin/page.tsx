@@ -1,7 +1,7 @@
-import { prisma } from '@/lib/prisma';
-import { createClient } from '@/utils/supabase/server';
+import { prisma } from '../../../lib/prisma';
+import { createClient } from '../../../utils/supabase/server';
 import { redirect } from 'next/navigation';
-import UserManagement from '@/components/admin/UserManagement';
+import UserManagement from '../../../components/admin/UserManagement';
 
 export default async function AdminDashboard() {
   const supabase = createClient();

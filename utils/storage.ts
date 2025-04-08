@@ -1,4 +1,4 @@
-import { createClient } from '@/utils/supabase/client';
+import { createClient } from './supabase/client';
 
 export async function uploadImage(file: File, folder: 'branded' | 'generic'): Promise<string> {
   const supabase = createClient();

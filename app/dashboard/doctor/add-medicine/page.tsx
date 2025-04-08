@@ -1,7 +1,7 @@
-import { prisma } from '@/lib/prisma';
-import { createClient } from '@/utils/supabase/server';
+import { prisma } from '../../../../lib/prisma';
+import { createClient } from '../../../../utils/supabase/server';
 import { redirect } from 'next/navigation';
-import AddMedicineForm from '@/components/doctor/AddMedicineForm';
+import AddMedicineForm from '../../../../components/doctor/AddMedicineForm';
 
 export default async function AddMedicinePage() {
   const supabase = createClient();
